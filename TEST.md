@@ -111,3 +111,13 @@ test project** (never a project that runs anything else).
 - Measured RAM on Railway (idle, fresh site): ERPNext ~690 MB, MariaDB ~290 MB, Redis ~19 MB → ~1.0 GB ≈ $10/month RAM.
 - Note: supervisord lines appear twice in Railway logs (log noise only).
 - Not re-tested on Railway (passed locally): Administrator login, restore, S3 backup copy.
+
+## 2026-12-18: first-boot healthcheck bug + bump to v16.62.0
+
+- Found: a fresh deploy from the marketplace FAILED. Railway used a 5-minute healthcheck window
+  (the generator drops `healthcheckTimeout`, and railway.json's 900 s was not applied), but the first boot
+  (site creation) takes ~10 minutes, so the container was killed mid-install every time.
+- Fix: no healthcheck at all (removed from railway.json and from the template's ERPNext service).
+  README now says the URL shows 502 until the first boot finishes.
+- Bumped frappe/erpnext v16.60.0 -> v16.62.0 (`sha256:142d881a…ce64`, released 2026-12-09) and
+  MariaDB 11.8.9 -> 11.8.10 (`sha256:2b25eed0…20d8`).

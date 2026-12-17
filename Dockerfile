@@ -11,7 +11,7 @@
 # (multi-arch index digest, verified against Docker Hub on 2026-11-21).
 # To bump: change both the tag and the digest, then run TEST.md.
 
-ARG ERPNEXT_IMAGE=frappe/erpnext:v16.60.0@sha256:3847babae025dae001e638b7fc5503c944fd968216b3074e60edfcc240fb2db6
+ARG ERPNEXT_IMAGE=frappe/erpnext:v16.62.0@sha256:142d881a520427c78bade094e4598a7cc183d0d0d6918f34cabfd9548e32ce64
 
 FROM ${ERPNEXT_IMAGE}
 

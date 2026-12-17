@@ -9,8 +9,8 @@ Pinned versions (verified 2026-11-21):
 
 | Component | Pin | Where |
 |---|---|---|
-| ERPNext / Frappe | `frappe/erpnext:v16.60.0@sha256:3847babae025dae001e638b7fc5503c944fd968216b3074e60edfcc240fb2db6` (ERPNext 16.60.0, Frappe 16.60.x) | `Dockerfile` (`ERPNEXT_IMAGE`) |
-| MariaDB | `mariadb:11.8.9@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc` | `mariadb/Dockerfile` |
+| ERPNext / Frappe | `frappe/erpnext:v16.62.0@sha256:142d881a520427c78bade094e4598a7cc183d0d0d6918f34cabfd9548e32ce64` (ERPNext 16.60.0, Frappe 16.60.x) | `Dockerfile` (`ERPNEXT_IMAGE`) |
+| MariaDB | `mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8` | `mariadb/Dockerfile` |
 | Redis | Railway's Redis database service (optionally set image to `redis:8.6.8`) | Railway dashboard |
 | supervisor | 4.3.0 (sha256-pinned wheel) | `Dockerfile` |
 
@@ -29,7 +29,7 @@ Pinned versions (verified 2026-11-21):
 ## 0. Before you start
 
 - [ ] Repo pushed to GitHub (public, so template users can deploy it), default branch `main`.
-- [ ] Note the commit / tag you are publishing (e.g. tag `v16.60.0-1`). Railway templates deploy
+- [ ] Note the commit / tag you are publishing (e.g. tag `v16.62.0-1`). Railway templates deploy
       the branch head, so only merge tested pin bumps to `main`.
 
 ## 1. Service `MariaDB`

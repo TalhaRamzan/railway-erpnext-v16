@@ -18,7 +18,7 @@ Railway in about 10 minutes, with backups switched on from day one.
                      │
 ┌────────────────────▼─────────────────────────────┐   ┌────────────┐
 │ ERPNext  (one container, supervisord)            │──▶│  MariaDB   │ volume /var/lib/mysql
-│  nginx :$PORT → gunicorn :8000 (127.0.0.1)       │   │  11.8.9    │
+│  nginx :$PORT → gunicorn :8000 (127.0.0.1)       │   │  11.8.10   │
 │               → socket.io :9000 (127.0.0.1)      │   └────────────┘
 │  worker (long,default,short) · scheduler         │   ┌────────────┐
 │  nightly backup loop                             │──▶│  Redis     │ cache + queue
@@ -28,8 +28,8 @@ Railway in about 10 minutes, with backups switched on from day one.
 
 | Service | Source | Volume | Public |
 |---|---|---|---|
-| ERPNext | this repo `Dockerfile` (FROM `frappe/erpnext:v16.60.0@sha256:3847…2db6`) | `/home/frappe/frappe-bench/sites` | yes (HTTPS) |
-| MariaDB | this repo `mariadb/Dockerfile` (FROM `mariadb:11.8.9@sha256:e1d5…41fc`) | `/var/lib/mysql` | no |
+| ERPNext | this repo `Dockerfile` (FROM `frappe/erpnext:v16.62.0@sha256:3847…2db6`) | `/home/frappe/frappe-bench/sites` | yes (HTTPS) |
+| MariaDB | this repo `mariadb/Dockerfile` (FROM `mariadb:11.8.10@sha256:2b25…20d8`) | `/var/lib/mysql` | no |
 | Redis | Railway Redis | Railway default | no |
 
 **Why one container?** A Railway volume can be attached to only one service,
@@ -56,7 +56,10 @@ Highlights:
 
 1. Click **Deploy on Railway**. No input is required; passwords are generated.
 2. Wait for the first deploy. **The first boot takes 3–10 minutes** (the site is
-   created and ERPNext installed). The healthcheck allows up to 15 minutes.
+   created and ERPNext installed). Until it finishes, the URL shows a 502 or
+   "Application failed to respond" page: that is normal, just wait and reload.
+   (No healthcheck is used on purpose: Railway caps it at 5 minutes, which is
+   shorter than the first boot.)
 3. Open the ERPNext service's public domain.
 4. Log in as **`Administrator`** with the password in the ERPNext service →
    **Variables → `ADMIN_PASSWORD`**. Complete the setup wizard.
@@ -217,7 +220,7 @@ manually. Cross-major restores are not supported here.
   start if the site data is from a different major version than the image.
   Major upgrades need Frappe's documented upgrade path (and often app/custom
   code changes); do them on a copy, from a backup, outside this template.
-- **MariaDB:** pinned to 11.8.9 (the version frappe_docker ships for v16).
+- **MariaDB:** pinned to 11.8.10 (the version frappe_docker ships for v16).
   Patch bumps (11.8.x) are fine; don't jump to another minor/major.
 
 ## Email
@@ -233,7 +236,7 @@ password recovery: keep the Administrator password safe.
 
 | Symptom | Fix |
 |---|---|
-| Deploy fails at "healthcheck" on first boot | Check logs. If the site was still being created, raise `RAILWAY_HEALTHCHECK_TIMEOUT_SEC` and redeploy; an interrupted first boot is retried automatically. |
+| Deploy failed at "healthcheck" on first boot (deploys before 2026-12-18) | Older versions of this template had a 5-minute healthcheck, shorter than the first boot. Settings → Deploy → remove the Healthcheck Path, then redeploy; the interrupted first boot is retried automatically. |
 | `MariaDB rejected the root credentials` | `DB_ROOT_PASSWORD` must equal MariaDB's `MARIADB_ROOT_PASSWORD`. MariaDB keeps the password it was **first** started with; changing the variable later does not change it. |
 | `This volume already holds site …` | `SITE_NAME` was changed. Set it back. |
 | `Major version upgrades are not supported` | You pointed the image at another major version. Pin back to v16. |
