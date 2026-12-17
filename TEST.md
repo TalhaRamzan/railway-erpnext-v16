@@ -121,3 +121,7 @@ test project** (never a project that runs anything else).
   README now says the URL shows 502 until the first boot finishes.
 - Bumped frappe/erpnext v16.60.0 -> v16.62.0 (`sha256:142d881a…ce64`, released 2026-12-09) and
   MariaDB 11.8.9 -> 11.8.10 (`sha256:2b25eed0…20d8`).
+- PASS (2026-12-18, Railway, fresh marketplace deploy after the fix): all 3 services SUCCESS, site created ~5 min after
+  the container started (URL showed 502 meanwhile), `/api/method/ping` pong, Administrator API login OK,
+  versions frappe 16.65.0 / erpnext 16.62.0, created a Customer, redeployed: "App versions unchanged; skipping migrate",
+  Customer still there. Test project deleted.
